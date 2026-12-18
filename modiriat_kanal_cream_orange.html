@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10172d">
+<title>مدیریت کانال | دستیار هوشمند مدیریت کانال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4efe6;--panel:#fffaf2;--panel2:#f8efe2;--line:rgba(95,61,35,.13);--text:#35271f;--muted:#8b7768;--cyan:#d97732;--violet:#a85c2a;--pink:#e6a46d;--green:#63865b;--shadow:0 18px 48px rgba(111,73,42,.10)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 0%,rgba(232,169,112,.25),transparent 30%),radial-gradient(circle at 90% 15%,rgba(201,124,65,.13),transparent 26%),var(--bg);color:var(--text);font-family:"Estedad",Tahoma,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.sidebar{padding:26px 18px;border-left:1px solid var(--line);background:rgba(255,250,242,.88);backdrop-filter:blur(18px);position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 30px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#f3bd83,#c66b32);display:grid;place-items:center;color:#fffaf2;font-size:23px;font-weight:900;box-shadow:0 8px 28px #c66b3233}.brand strong{font-size:20px;font-family:"Lalezar","Estedad",sans-serif;font-weight:400;color:#57351f}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
+.nav-label{color:#71809f;font-size:11px;padding:10px 12px 8px}.nav{display:grid;gap:7px}.nav button{background:transparent;color:#796657;text-align:right;padding:12px 14px;border-radius:13px;display:flex;align-items:center;gap:12px;transition:.2s}.nav button:hover,.nav button.active{background:linear-gradient(100deg,rgba(217,119,50,.15),rgba(230,164,109,.20));color:#8f481e}.nav .ico{width:22px;text-align:center;font-size:17px}
+.side-note{position:absolute;bottom:22px;left:18px;right:18px;padding:15px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(135deg,#fff0dc,#f4d7b8)}.side-note b{font-size:12px}.side-note p{font-size:11px;color:var(--muted);line-height:1.9;margin:6px 0 0}
+main{padding:30px clamp(18px,4vw,54px);max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{font-size:12px;color:#b85f27;font-weight:700}.topbar h1{font-size:clamp(25px,3vw,34px);font-family:"Lalezar","Estedad",sans-serif;font-weight:400;color:#4b3021;margin:5px 0 0}.profile{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}.avatar{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#f4c18d,#c66b32);display:grid;place-items:center;color:#fffaf2;font-weight:900}
+.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.hero{padding:29px 32px;border:1px solid rgba(166,99,48,.15);border-radius:24px;background:linear-gradient(115deg,#fffaf2,#f8e6d1 58%,#f2d2b2);position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"✦";position:absolute;left:40px;top:-35px;font-size:170px;color:#ffffff0b}.hero h2{font-size:27px;font-family:"Lalezar","Estedad",sans-serif;font-weight:400;color:#633b24;margin:0 0 8px}.hero p{color:#806957;font-size:13px;line-height:2.1;margin:0;max-width:650px}.hero .pill{display:inline-flex;margin-top:17px;padding:7px 12px;border-radius:99px;background:#c66b3218;color:#a65322;font-size:11px;border:1px solid #c66b3233}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.stat,.card{background:linear-gradient(145deg,#fffdf8,#fff8ee);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}.stat{padding:18px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.stat-icon{width:32px;height:32px;border-radius:11px;background:#d9773220;color:#b65c27;display:grid;place-items:center;font-size:16px}.stat strong{display:block;font-size:25px;margin-top:12px}.stat small{color:#91a0bf;font-size:10px}
+.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.card{padding:21px;margin-bottom:15px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.card h3{margin:0;font-size:15px}.sub{color:var(--muted);font-size:11px;margin-top:5px}.tag{font-size:10px;color:var(--cyan);background:#5eead41a;padding:6px 9px;border-radius:99px}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick button{padding:15px;text-align:right;border-radius:15px;color:#573b2b;background:#fff9f0;border:1px solid var(--line);transition:.2s}.quick button:hover{border-color:#d9773299;background:#fff0df;transform:translateY(-2px)}.quick b{display:block;font-size:12px;margin-bottom:5px}.quick span{font-size:10px;color:var(--muted)}
+.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:11px;color:#765d4b}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:13px;background:#fffdf9;color:#463326;padding:12px 14px;outline:none}.field textarea{min-height:120px;resize:vertical;line-height:2}.field input:focus,.field textarea:focus,.field select:focus{border-color:#d97732aa;box-shadow:0 0 0 3px #d9773218}
+.btn{padding:11px 17px;border-radius:12px;background:linear-gradient(100deg,#e9a365,#c96b32);color:#fffaf3;font-weight:800;font-size:12px;box-shadow:0 8px 24px #c66b3222}.btn.secondary{background:#fffaf2;color:#79533a;border:1px solid var(--line);box-shadow:none}.btn.danger{background:#fb71851c;color:#fda4af;border:1px solid #fb718533;box-shadow:none}.actions{display:flex;gap:9px;flex-wrap:wrap}
+.output{white-space:pre-wrap;line-height:2.1;color:#594331;background:#fffaf2;border:1px solid var(--line);border-radius:14px;padding:15px;font-size:12px;min-height:70px}
+.list{display:grid;gap:9px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:13px;background:#fffaf4;border:1px solid var(--line);font-size:11px}.item small{display:block;color:var(--muted);margin-top:4px}.empty{color:var(--muted);font-size:12px;padding:14px;text-align:center}
+.barrow{display:grid;grid-template-columns:80px 1fr 50px;align-items:center;gap:10px;margin:13px 0;font-size:11px;color:var(--muted)}.bar{height:9px;border-radius:99px;background:#eadfd1;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e9a365,#bd5e2a)}
+.notice{padding:13px 15px;border-radius:13px;background:#fbbf2410;border:1px solid #fbbf2433;color:#fcd98a;font-size:11px;line-height:1.9;margin-top:12px}
+footer{text-align:center;color:#9a806d;font-size:10px;padding:24px 0 8px}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:14px;border-left:0;border-bottom:1px solid var(--line)}.brand{padding-bottom:12px}.nav{display:flex;overflow:auto}.nav-label,.side-note{display:none}.nav button{white-space:nowrap;padding:10px}.stats{grid-template-columns:repeat(2,1fr)}main{padding:22px 16px}.grid2{grid-template-columns:1fr}}
+@media(max-width:480px){.topbar{align-items:flex-start}.profile span{display:none}.hero{padding:22px}.quick{grid-template-columns:1fr}.stat{padding:14px}.stat strong{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">ک</div><div><strong>مدیریت کانال</strong><small>دستیار مدیریت کانال ایتا</small></div></div>
+ <div class="nav-label">فضای کاری</div>
+ <nav class="nav">
+  <button class="active" data-page="home"><span class="ico">⌂</span> نمای کلی</button>
+  <button data-page="assistant"><span class="ico">✧</span> دستیار محتوا</button>
+  <button data-page="calendar"><span class="ico">▦</span> تقویم محتوا</button>
+  <button data-page="analytics"><span class="ico">▥</span> تحلیل عملکرد</button>
+  <button data-page="about"><span class="ico">⚙</span> درباره برنامک</button>
+ </nav>
+ <div class="side-note"><b>✦ ایده بهتر، محتوای بهتر</b><p>برای مدیریت منظم‌تر کانال، ایده‌پردازی کن، برنامه‌ریزی کن و نتیجه‌ها را بررسی کن.</p></div>
+</aside>
+<main>
+ <header class="topbar"><div><div class="eyebrow">داشبورد مدیریت محتوا</div><h1 id="pageTitle">سلام، به مدیریت کانال خوش آمدی 👋</h1></div><div class="profile"><div class="avatar">ک</div><span>نسخه نمایشی</span></div></header>
+
+ <section class="page active" id="home">
+  <div class="hero"><h2>کانالت را هوشمندانه‌تر مدیریت کن.</h2><p>ایده‌پردازی، برنامه‌ریزی انتشار و بررسی عملکرد محتوا در یک فضای یکپارچه. مدیریت کانال کمک می‌کند برای هر پست، هدف و برنامه مشخصی داشته باشی.</p><span class="pill">✦ همراه هوشمند مدیران کانال</span></div>
+  <div class="stats">
+   <div class="stat"><div class="stat-top"><span>محتواهای برنامه‌ریزی‌شده</span><span class="stat-icon">▦</span></div><strong id="statPosts">۰</strong><small>بر اساس تقویم ثبت‌شده</small></div>
+   <div class="stat"><div class="stat-top"><span>مجموع بازدید ثبت‌شده</span><span class="stat-icon">◉</span></div><strong id="statViews">۰</strong><small>ورودی دستی شما</small></div>
+   <div class="stat"><div class="stat-top"><span>میانگین بازدید</span><span class="stat-icon">⌁</span></div><strong id="statAvg">۰</strong><small>برای محتوای ثبت‌شده</small></div>
+   <div class="stat"><div class="stat-top"><span>ایده‌های آماده</span><span class="stat-icon">✧</span></div><strong>۵+</strong><small>قابل توسعه در نسخه‌های بعد</small></div>
+  </div>
+  <div class="grid2">
+   <div class="card"><div class="card-head"><div><h3>شروع سریع</h3><div class="sub">از اینجا کار با مدیریت کانال را آغاز کن</div></div><span class="tag">پیشنهادی</span></div>
+    <div class="quick">
+     <button onclick="showPage('assistant')"><b>✧ ساخت ایده و متن</b><span>برای پست بعدی ایده بگیر</span></button>
+     <button onclick="showPage('calendar')"><b>▦ برنامه‌ریزی انتشار</b><span>تقویم محتوایی بساز</span></button>
+     <button onclick="showPage('analytics')"><b>▥ ثبت آمار کانال</b><span>بازدیدها را تحلیل کن</span></button>
+     <button onclick="showPage('about')"><b>⚙ آشنایی با امکانات</b><span>محدودیت‌های نسخه را ببین</span></button>
+    </div>
+   </div>
+   <div class="card"><div class="card-head"><div><h3>برنامه‌های نزدیک</h3><div class="sub">موارد ثبت‌شده در تقویم</div></div></div><div class="list" id="homeUpcoming"><div class="empty">هنوز برنامه‌ای ثبت نشده است.</div></div></div>
+  </div>
+ </section>
+
+ <section class="page" id="assistant">
+  <div class="hero"><h2>دستیار ایده‌پردازی محتوا ✧</h2><p>موضوع و لحن دلخواهت را انتخاب کن تا یک پیش‌نویس اولیه برای پست کانالت بسازی. خروجی را پیش از انتشار بررسی و ویرایش کن.</p></div>
+  <div class="grid2" style="margin-top:16px">
+   <div class="card"><div class="card-head"><h3>ساخت پیش‌نویس</h3><span class="tag">نسخه آزمایشی</span></div>
+    <div class="field"><label>موضوع محتوا</label><input id="topic" placeholder="مثلاً نکته‌های مطالعه مؤثر"></div>
+    <div class="field"><label>نوع محتوا</label><select id="contentType"><option value="آموزشی">آموزشی</option><option value="اطلاع‌رسانی">اطلاع‌رسانی</option><option value="انگیزشی">انگیزشی</option><option value="معرفی محصول یا خدمت">معرفی محصول یا خدمت</option><option value="تعامل با مخاطب">تعامل با مخاطب</option></select></div>
+    <div class="field"><label>لحن</label><select id="tone"><option>صمیمی و روان</option><option>رسمی و حرفه‌ای</option><option>انرژی‌بخش</option><option>کوتاه و مستقیم</option></select></div>
+    <button class="btn" onclick="generateDraft()">✦ ساخت پیش‌نویس</button>
+   </div>
+   <div class="card"><div class="card-head"><h3>پیش‌نویس پیشنهادی</h3><span class="tag">قابل ویرایش</span></div><div id="draft" class="output">موضوع و تنظیمات را وارد کن و روی «ساخت پیش‌نویس» بزن.</div><div class="actions" style="margin-top:12px"><button class="btn secondary" onclick="copyDraft()">کپی متن</button><button class="btn secondary" onclick="addDraftToCalendar()">افزودن به تقویم</button></div><div class="notice">این نسخه از الگوهای متنی ساده استفاده می‌کند و هنوز به ChatGPT یا مدل هوش مصنوعی متصل نیست.</div></div>
+  </div>
+ </section>
+
+ <section class="page" id="calendar">
+  <div class="hero"><h2>تقویم محتوایی تو، منظم و همیشه در دسترس.</h2><p>برای انتشار محتوا برنامه ثبت کن و فهرست برنامه‌هایت را همین‌جا مدیریت کن.</p></div>
+  <div class="grid2" style="margin-top:16px">
+   <div class="card"><h3>افزودن برنامه جدید</h3>
+    <div class="field"><label>عنوان محتوا</label><input id="eventTitle" placeholder="عنوان پست یا موضوع"></div>
+    <div class="field"><label>تاریخ انتشار</label><input type="date" id="eventDate"></div>
+    <div class="field"><label>قالب محتوا</label><select id="eventType"><option>متن</option><option>تصویر</option><option>ویدئو</option><option>نظرسنجی</option><option>ترکیبی</option></select></div>
+    <button class="btn" onclick="addEvent()">+ ثبت در تقویم</button>
+   </div>
+   <div class="card"><div class="card-head"><h3>فهرست برنامه‌ها</h3><span class="tag" id="eventCount">۰ مورد</span></div><div class="list" id="eventList"><div class="empty">هنوز برنامه‌ای ثبت نشده است.</div></div></div>
+  </div>
+ </section>
+
+ <section class="page" id="analytics">
+  <div class="hero"><h2>تصمیم بهتر با نگاه به آمار 📊</h2><p>آمار هر محتوا را به‌صورت دستی وارد کن تا مدیریت کانال میانگین و بیشترین بازدید را محاسبه کند.</p></div>
+  <div class="grid2" style="margin-top:16px">
+   <div class="card"><h3>ثبت آمار یک محتوا</h3>
+    <div class="field"><label>عنوان محتوا</label><input id="viewTitle" placeholder="مثلاً معرفی کتاب هفته"></div>
+    <div class="field"><label>تعداد بازدید</label><input id="viewCount" type="number" min="0" placeholder="مثلاً ۱۲۵۰"></div>
+    <button class="btn" onclick="addView()">ثبت آمار</button>
+   </div>
+   <div class="card"><div class="card-head"><h3>خلاصه عملکرد</h3><span class="tag">بر اساس داده‌های شما</span></div><div id="analyticsSummary" class="output">برای نمایش تحلیل، آمار محتواها را ثبت کن.</div></div>
+  </div>
+  <div class="card"><div class="card-head"><h3>مقایسه بازدید محتواها</h3><span class="sub">نمودار نسبی</span></div><div id="chart"><div class="empty">هنوز داده‌ای برای نمایش وجود ندارد.</div></div></div>
+  <div class="card"><div class="card-head"><h3>محتواهای ثبت‌شده</h3></div><div class="list" id="viewList"><div class="empty">هنوز آماری ثبت نشده است.</div></div></div>
+ </section>
+
+ <section class="page" id="about">
+  <div class="hero"><h2>درباره مدیریت کانال</h2><p>مدیریت کانال یک نمونه اولیه برای کمک به برنامه‌ریزی و مدیریت محتوای کانال‌های پیام‌رسان است. هدف آن ساده‌کردن کارهای روزمره مدیران کانال و کمک به تصمیم‌گیری آگاهانه‌تر است.</p></div>
+  <div class="card" style="margin-top:16px"><h3>امکانات فعال در این نسخه</h3><div class="list" style="margin-top:14px">
+   <div class="item"><span>✦ ساخت پیش‌نویس متنی با الگوهای ساده</span><span class="tag">فعال</span></div>
+   <div class="item"><span>▦ ثبت و حذف برنامه‌های تقویم</span><span class="tag">فعال</span></div>
+   <div class="item"><span>▥ ثبت دستی آمار و محاسبه شاخص‌ها</span><span class="tag">فعال</span></div>
+   <div class="item"><span>☁ اتصال مستقیم به کانال ایتا</span><span class="tag">در دست توسعه</span></div>
+   <div class="item"><span>✧ اتصال به ChatGPT از طریق API امن</span><span class="tag">در دست توسعه</span></div>
+  </div>
+  <div class="notice">شفافیت قابلیت‌ها: در این نسخه ارسال خودکار پست، خواندن آمار مستقیم از ایتا و اتصال واقعی به مدل هوش مصنوعی فعال نیست. اطلاعات برنامه‌ها در حافظه مرورگر همین دستگاه ذخیره می‌شوند.</div>
+  <div class="actions" style="margin-top:15px"><button class="btn secondary" onclick="exportData()">خروجی گرفتن از اطلاعات</button><button class="btn danger" onclick="clearData()">پاک‌کردن اطلاعات محلی</button></div>
+  </div>
+ </section>
+ <footer>مدیریت کانال · نسخه نمایشی ۲.۰ · ساخته‌شده برای مدیریت هوشمندتر محتوا</footer>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let events=JSON.parse(localStorage.getItem('cy_events')||'[]');
+let views=JSON.parse(localStorage.getItem('cy_views')||'[]');
+let lastDraft='';
+function fa(n){return Number(n||0).toLocaleString('fa-IR')}
+function save(){localStorage.setItem('cy_events',JSON.stringify(events));localStorage.setItem('cy_views',JSON.stringify(views));render()}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));const titles={home:'سلام، به مدیریت کانال خوش آمدی 👋',assistant:'دستیار محتوا',calendar:'تقویم محتوایی',analytics:'تحلیل عملکرد',about:'درباره مدیریت کانال'};$('pageTitle').textContent=titles[name]||'مدیریت کانال';}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function generateDraft(){let topic=$('topic').value.trim();if(!topic){alert('لطفاً موضوع محتوا را وارد کن.');return}let type=$('contentType').value,tone=$('tone').value;lastDraft=`✨ ${topic}\n\n${type==='آموزشی'?'گاهی یک نکته کوچک می‌تواند مسیر یادگیری ما را تغییر دهد.':type==='انگیزشی'?'قدم‌های کوچک و پیوسته، نتیجه‌های ارزشمند می‌سازند.':type==='تعامل با مخاطب'?'دوست داریم نظر شما را درباره این موضوع بدانیم.':type==='اطلاع‌رسانی'?'در این پیام، نکته‌های مهم این موضوع را با شما به اشتراک می‌گذاریم.':'در ادامه با این موضوع بیشتر آشنا می‌شویم.'}\n\n🔹 ${topic} را در برنامه روزانه‌ات جدی بگیر و تجربه‌ات را با ما به اشتراک بگذار.\n\n#${topic.replace(/\s+/g,'_')} #کانال_یار\n\nلحن پیشنهادی: ${tone}`;$('draft').textContent=lastDraft}
+function copyDraft(){if(!lastDraft){alert('ابتدا یک پیش‌نویس بساز.');return}navigator.clipboard?.writeText(lastDraft).then(()=>alert('متن کپی شد.')).catch(()=>alert('امکان کپی خودکار نیست؛ متن را انتخاب و کپی کن.'))}
+function addDraftToCalendar(){if(!lastDraft){alert('ابتدا یک پیش‌نویس بساز.');return}$('eventTitle').value=$('topic').value||'پیش‌نویس جدید';showPage('calendar')}
+function addEvent(){let title=$('eventTitle').value.trim(),date=$('eventDate').value,type=$('eventType').value;if(!title||!date){alert('عنوان و تاریخ را وارد کن.');return}events.push({id:Date.now(),title,date,type});$('eventTitle').value='';$('eventDate').value='';save()}
+function delEvent(id){events=events.filter(x=>x.id!==id);save()}
+function addView(){let title=$('viewTitle').value.trim(),count=Number($('viewCount').value);if(!title||$('viewCount').value===''||count<0){alert('عنوان و تعداد بازدید معتبر را وارد کن.');return}views.push({id:Date.now(),title,count});$('viewTitle').value='';$('viewCount').value='';save()}
+function delView(id){views=views.filter(x=>x.id!==id);save()}
+function render(){let total=views.reduce((s,x)=>s+x.count,0),avg=views.length?Math.round(total/views.length):0; $('statPosts').textContent=fa(events.length);$('statViews').textContent=fa(total);$('statAvg').textContent=fa(avg);$('eventCount').textContent=fa(events.length)+' مورد';
+let sorted=[...events].sort((a,b)=>a.date.localeCompare(b.date));$('eventList').innerHTML=sorted.length?sorted.map(x=>`<div class="item"><div><b>${esc(x.title)}</b><small>${esc(x.date)} · ${esc(x.type)}</small></div><button class="btn danger" onclick="delEvent(${x.id})">حذف</button></div>`).join(''):'<div class="empty">هنوز برنامه‌ای ثبت نشده است.</div>';
+$('homeUpcoming').innerHTML=sorted.slice(0,3).map(x=>`<div class="item"><div><b>${esc(x.title)}</b><small>${esc(x.date)} · ${esc(x.type)}</small></div><span class="tag">برنامه‌ریزی‌شده</span></div>`).join('')||'<div class="empty">هنوز برنامه‌ای ثبت نشده است.</div>';
+$('viewList').innerHTML=views.length?views.map(x=>`<div class="item"><div><b>${esc(x.title)}</b><small>${fa(x.count)} بازدید</small></div><button class="btn danger" onclick="delView(${x.id})">حذف</button></div>`).join(''):'<div class="empty">هنوز آماری ثبت نشده است.</div>';
+let max=Math.max(1,...views.map(x=>x.count));$('chart').innerHTML=views.length?views.map(x=>`<div class="barrow"><span>${esc(x.title.slice(0,12))}</span><div class="bar"><i style="width:${Math.max(2,x.count/max*100)}%"></i></div><b>${fa(x.count)}</b></div>`).join(''):'<div class="empty">هنوز داده‌ای برای نمایش وجود ندارد.</div>';
+let best=[...views].sort((a,b)=>b.count-a.count)[0];$('analyticsSummary').textContent=views.length?`تعداد محتواهای بررسی‌شده: ${fa(views.length)}\nمجموع بازدیدها: ${fa(total)}\nمیانگین بازدید هر محتوا: ${fa(avg)}\nبیشترین بازدید: ${fa(best.count)}\nمحتوای پربازدید: ${best.title}\n\nپیشنهاد: موضوع و قالب محتوای پربازدید را بررسی کن و برای آزمودن نتیجه، محتوای مشابهی با زاویه‌ای تازه منتشر کن.`:'برای نمایش تحلیل، آمار محتواها را ثبت کن.'
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportData(){let data={events,views,exportedAt:new Date().toISOString()};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='channel-yar-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function clearData(){if(confirm('همه برنامه‌ها و آمار ذخیره‌شده در این مرورگر پاک شوند؟')){events=[];views=[];save()}}
+render();
+</script>
+</body></html>
